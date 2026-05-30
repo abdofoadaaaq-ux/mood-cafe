@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@theme {
+  --color-coffee-900: #1a0f0a;
+  --color-coffee-800: #2d1810;
+  --color-coffee-700: #3e2216;
+  --color-coffee-600: #5c3a2a;
+  --color-coffee-500: #7a5242;
+  --color-coffee-400: #9c7461;
+  --color-coffee-300: #c4a68d;
+  --color-coffee-200: #dcc8b5;
+  --color-coffee-100: #f0e6da;
+  --color-coffee-50: #faf5ef;
+
+  --color-gold-500: #c9a96e;
+  --color-gold-400: #d4b87a;
+  --color-gold-300: #e0ca94;
+  --color-gold-200: #eadbb3;
+
+  --color-cream-50: #fefcf9;
+  --color-cream-100: #fdf8f0;
+  --color-cream-200: #f5ebe0;
+
+  --font-cairo: "Cairo", sans-serif;
+  --font-playfair: "Playfair Display", serif;
+  --font-inter: "Inter", sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Cairo", sans-serif;
+  background-color: #1a0f0a;
+  color: #faf5ef;
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #1a0f0a;
+}
+::-webkit-scrollbar-thumb {
+  background: #c9a96e;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #d4b87a;
+}
+
+/* Glassmorphism utility */
+.glass {
+  background: rgba(26, 15, 10, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(201, 169, 110, 0.15);
+}
+
+.glass-light {
+  background: rgba(250, 245, 239, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(201, 169, 110, 0.1);
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes pulse-gold {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(201, 169, 110, 0.4); }
+  50% { box-shadow: 0 0 20px 5px rgba(201, 169, 110, 0.2); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent, rgba(201, 169, 110, 0.3), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 3s infinite;
+}
+
+.animate-pulse-gold {
+  animation: pulse-gold 2s infinite;
+}
+
+/* Loading spinner */
+.loader {
+  width: 50px;
+  height: 50px;
+  border: 3px solid rgba(201, 169, 110, 0.2);
+  border-top-color: #c9a96e;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
